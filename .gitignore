@@ -1,0 +1,4 @@
+node_modules/
+data/*.json
+my_pic.jpeg
+gitignore
