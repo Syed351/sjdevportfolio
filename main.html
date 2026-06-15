@@ -340,37 +340,49 @@
 <section id="contact">
   <div class="section-label">Let's talk</div>
   <div class="section-title">Get In Touch</div>
-  <div class="contact-grid">
-    <a class="contact-link" href="mailto:syadj50@gmail.com">
-      <div class="contact-icon">✉️</div>
-      <div>
-        <div>Email</div>
-        <div class="contact-sub">syadj50@gmail.com</div>
+  <div style="max-width:720px;margin:auto;">
+    <form id="contactForm" style="display:grid;gap:12px;">
+      <input id="name" name="name" type="text" placeholder="Your name" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);">
+      <input id="email" name="email" type="email" placeholder="you@example.com" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);">
+      <textarea id="message" name="message" rows="5" placeholder="Write a short message" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-primary" type="submit">Send message</button>
+        <div id="contactStatus" style="color:var(--muted);font-family:var(--mono);font-size:13px;"></div>
       </div>
-    </a>
-    <a class="contact-link" href="https://linkedin.com/in/syed-jawad-8940572b3" target="_blank">
-      <div class="contact-icon">🔗</div>
-      <div>
-        <div>LinkedIn</div>
-        <div class="contact-sub">syed-jawad</div>
-      </div>
-    </a>
-    <a class="contact-link" href="https://github.com/Syed351" target="_blank">
-      <div class="contact-icon">💻</div>
-      <div>
-        <div>GitHub</div>
-        <div class="contact-sub">Syed351</div>
-      </div>
-    </a>
-    <a class="contact-link" href="tel:+923340630466">
-      <div class="contact-icon">📱</div>
-      <div>
-        <div>Phone</div>
-        <div class="contact-sub">+92 334 063 0466</div>
-      </div>
-    </a>
+    </form>
+    <div style="margin-top:18px;color:var(--muted);font-size:13px;font-family:var(--mono);">You can also reach me at <a href="mailto:syadj50@gmail.com" style="color:var(--accent);text-decoration:none;">syadj50@gmail.com</a></div>
   </div>
 </section>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const status = document.getElementById('contactStatus');
+  status.textContent = 'Sending...';
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    message: document.getElementById('message').value.trim()
+  };
+  try{
+    const res = await fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    if(res.ok){
+      status.style.color = 'var(--accent)';
+      status.textContent = 'Message sent — thank you!';
+      document.getElementById('contactForm').reset();
+    } else {
+      const data = await res.json().catch(()=>({error:'unknown'}));
+      status.style.color = '#ff6b6b';
+      status.textContent = data.error || 'Failed to send message.';
+    }
+  } catch(err){
+    status.style.color = '#ff6b6b';
+    status.textContent = 'Network error — try again later.';
+  }
+});
+</script>
 
 <footer>
   <div>Syed Jawad · Fullstack Developer · Lahore, Pakistan</div>
