@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Jawad — Fullstack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0A0F1A;
+    --bg2: #111827;
+    --bg3: #1a2236;
+    --accent: #00D4AA;
+    --accent2: #6C63FF;
+    --text: #F0F4FF;
+    --muted: #8892A4;
+    --border: rgba(255,255,255,0.07);
+    --card-border: rgba(0,212,170,0.15);
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+  /* Hero */
+  .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; padding-top: 3rem; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 560px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #0A0F1A;
+    padding: 0.75rem 1.75rem; border-radius: 6px;
+    font-weight: 600; font-size: 14px; text-decoration: none; letter-spacing: 0.02em;
+    transition: opacity 0.2s; cursor: pointer; border: none; font-family: var(--font);
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    padding: 0.75rem 1.75rem; border-radius: 6px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    border: 1px solid var(--border); transition: border-color 0.2s, color 0.2s; cursor: pointer;
+    font-family: var(--font);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+  .stat-val { font-size: 2rem; font-weight: 700; color: var(--accent); font-family: var(--mono); }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+
+  /* Hero layout with photo */
+  .hero-inner { display: flex; align-items: center; gap: 4rem; }
+  .hero-content { flex: 1; }
+  .hero-photo-wrap { flex-shrink: 0; }
+  .hero-photo {
+    width: 260px; height: 320px; object-fit: cover; object-position: center top;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    filter: grayscale(15%);
+  }
+  @media (max-width: 700px) {
+    .hero-inner { flex-direction: column-reverse; gap: 2rem; align-items: flex-start; }
+    .hero-photo { width: 140px; height: 170px; }
+  }
+
+  /* Section headers */
+  .section-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .skill-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--card-border); transform: translateY(-2px); }
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.75rem; color: var(--text); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; font-family: var(--mono); padding: 3px 10px; border-radius: 20px; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); }
+  .tag.primary { border-color: rgba(0,212,170,0.3); color: var(--accent); background: rgba(0,212,170,0.05); }
+
+  /* Experience */
+  .exp-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-title { font-size: 1.15rem; font-weight: 700; }
+  .exp-company { color: var(--accent); font-size: 14px; font-weight: 500; margin-top: 2px; }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 4px 10px; border: 1px solid var(--border); border-radius: 20px; white-space: nowrap; }
+  .exp-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-list li { font-size: 14px; color: var(--muted); padding-left: 1.25rem; position: relative; line-height: 1.6; }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 1px; }
+
+  /* Projects */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--card-border); transform: translateY(-2px); }
+  .project-icon { width: 40px; height: 40px; background: rgba(0,212,170,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+  .project-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .project-card p { font-size: 13px; color: var(--muted); flex: 1; line-height: 1.6; margin-bottom: 1.25rem; }
+  .project-footer { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .contact-link {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem;
+    text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.2s, transform 0.2s; font-size: 14px; font-weight: 500;
+  }
+  .contact-link:hover { border-color: var(--card-border); transform: translateY(-2px); color: var(--accent); }
+  .contact-icon { font-size: 1.2rem; }
+  .contact-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+
+  /* Education */
+  .edu-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem;
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
+  }
+  .edu-degree { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .edu-uni { color: var(--accent); font-size: 14px; }
+  .edu-badge { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 4px 10px; border: 1px solid var(--border); border-radius: 20px; white-space: nowrap; align-self: flex-start; }
+
+  footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; font-family: var(--mono); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero-stats { gap: 2rem; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SJ.dev</div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a>
+    <a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a>
+    <a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a>
+    <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+  <div class="hero-content">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1>Syed Jawad<br><span>Fullstack</span><br>Developer</h1>
+  <p class="hero-desc">Building clean, secure, and scalable RESTful APIs with Node.js, TypeScript, and modern backend architecture — Clean Code, RBAC, JWT Auth, and Monads.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="mailto:syadj50@gmail.com">Get in Touch</a>
+    <a class="btn-outline" href="https://github.com/Syed351" target="_blank">View GitHub</a>
+  </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <img class="hero-photo" src="my_pic.jpeg" alt="Syed Jawad" />
+  </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">1+</div>
+      <div class="stat-label">Year Experience</div>
+    </div>
+    <div>
+      <div class="stat-val">2+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div>
+      <div class="stat-val">10+</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <div class="section-title">Skills & Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <h3>Backend</h3>
+      <div class="skill-tags">
+        <span class="tag primary">Node.js</span>
+        <span class="tag primary">Express.js</span>
+        <span class="tag primary">TypeScript</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">JWT Auth</span>
+        <span class="tag">RBAC</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <h3>Database & ORM</h3>
+      <div class="skill-tags">
+        <span class="tag primary">PostgreSQL</span>
+        <span class="tag primary">DrizzleORM</span>
+        <span class="tag primary">MongoDB</span>
+        <span class="tag">Repository Pattern</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🏛️</div>
+      <h3>Architecture</h3>
+      <div class="skill-tags">
+        <span class="tag primary">Clean Architecture</span>
+        <span class="tag">Railway-Oriented</span>
+        <span class="tag">Monads</span>
+        <span class="tag">DTOs</span>
+        <span class="tag">Dependency Injection</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <h3>Frontend</h3>
+      <div class="skill-tags">
+        <span class="tag primary">JavaScript</span>
+        <span class="tag primary">HTML</span>
+        <span class="tag primary">CSS</span>
+        <span class="tag">DOM Manipulation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <h3>Tools & Practices</h3>
+      <div class="skill-tags">
+        <span class="tag primary">Git & Gitflow</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Agile / SDLC</span>
+        <span class="tag">C++</span>
+        <span class="tag">Tsyringe</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <div class="section-title">Experience</div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Fullstack Developer</div>
+        <div class="exp-company">Carbonteq — Lahore</div>
+      </div>
+      <div class="exp-date">Mar 2025 – Nov 2025</div>
+    </div>
+    <ul class="exp-list">
+      <li>Built a robust Document Management System (DMS) as a core team member</li>
+      <li>Implemented secure authentication &amp; authorization using JWT and RBAC</li>
+      <li>Designed RESTful endpoints with Express.js and strong TypeScript typing</li>
+      <li>Integrated PostgreSQL via DrizzleORM with clean repository-service architecture</li>
+      <li>Applied Clean Architecture: decoupled logic using interfaces, DTOs, and dependency injection via Tsyringe</li>
+      <li>Managed error flow using Railway-Oriented Programming with monads (Result, Option)</li>
+      <li>Built file upload/download, short-lived links, tagging, and search filter features</li>
+      <li>Wrote custom middleware for permissions, RBAC checks, and request validation</li>
+      <li>Collaborated via Git following Gitflow, Agile, and SDLC best practices</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <div class="section-title">Personal Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">♟️</div>
+      <h3>Chess Game</h3>
+      <p>Fully functional two-player chess game with complete piece movement rules, turn management, and game reset — built with DOM manipulation and event-driven programming.</p>
+      <div class="project-footer">
+        <span class="tag primary">HTML</span>
+        <span class="tag primary">CSS</span>
+        <span class="tag primary">JavaScript</span>
+        <span class="tag">DOM API</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">✅</div>
+      <h3>Todo App</h3>
+      <p>Full-stack To-Do application with RESTful APIs, real-time task creation &amp; updates, and a focus on clean, maintainable, and scalable server-side logic.</p>
+      <div class="project-footer">
+        <span class="tag primary">Node.js</span>
+        <span class="tag primary">Express.js</span>
+        <span class="tag primary">JavaScript</span>
+        <span class="tag">REST API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor's in Computer Science</div>
+      <div class="edu-uni">Lahore Garrison University</div>
+    </div>
+    <div class="edu-badge">Oct 2023 – Present</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's talk</div>
+  <div class="section-title">Get In Touch</div>
+  <div style="max-width:720px;margin:auto;">
+    <form id="contactForm" style="display:grid;gap:12px;">
+      <input id="name" name="name" type="text" placeholder="Your name" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);">
+      <input id="email" name="email" type="email" placeholder="you@example.com" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);">
+      <textarea id="message" name="message" rows="5" placeholder="Write a short message" required style="padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-primary" type="submit">Send message</button>
+        <div id="contactStatus" style="color:var(--muted);font-family:var(--mono);font-size:13px;"></div>
+      </div>
+    </form>
+    <div style="margin-top:18px;color:var(--muted);font-size:13px;font-family:var(--mono);">You can also reach me at <a href="mailto:syadj50@gmail.com" style="color:var(--accent);text-decoration:none;">syadj50@gmail.com</a></div>
+  </div>
+</section>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const status = document.getElementById('contactStatus');
+  status.textContent = 'Sending...';
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    message: document.getElementById('message').value.trim()
+  };
+  try{
+    const res = await fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    if(res.ok){
+      status.style.color = 'var(--accent)';
+      status.textContent = 'Message sent — thank you!';
+      document.getElementById('contactForm').reset();
+    } else {
+      const data = await res.json().catch(()=>({error:'unknown'}));
+      status.style.color = '#ff6b6b';
+      status.textContent = data.error || 'Failed to send message.';
+    }
+  } catch(err){
+    status.style.color = '#ff6b6b';
+    status.textContent = 'Network error — try again later.';
+  }
+});
+</script>
+
+<footer>
+  <div>Syed Jawad · Fullstack Developer · Lahore, Pakistan</div>
+  <div style="margin-top:0.5rem;opacity:0.5">Built with Node.js thinking ☕</div>
+</footer>
+
+</body>
+</html>
