@@ -1,0 +1,71 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.ob-wrap{padding:1.5rem 0;font-family:var(--font-sans);max-width:640px}
+.ob-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+.ob-header{padding:18px 22px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ob-header-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.ob-icon{width:32px;height:32px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;color:var(--color-text-info)}
+.ob-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.ob-sub{font-size:13px;color:var(--color-text-secondary)}
+.ob-body{padding:20px 22px;display:flex;flex-direction:column;gap:22px}
+.ob-q{display:flex;flex-direction:column;gap:10px}
+.ob-q-label{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.ob-pills{display:flex;gap:8px;flex-wrap:wrap}
+.ob-pill{padding:8px 16px;border-radius:99px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-primary);font-family:var(--font-sans);transition:all .15s;white-space:nowrap}
+.ob-pill:hover{background:var(--color-background-secondary);border-color:var(--color-border-primary)}
+.ob-pill.selected{background:#E6F1FB;border-color:#378ADD;border-width:1.5px;color:#185FA5;font-weight:500}
+.ob-footer{padding:14px 22px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:flex-end}
+.ob-submit{padding:10px 22px;border-radius:var(--border-radius-md);border:0.5px solid #378ADD;background:#E6F1FB;color:#185FA5;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);opacity:0.45;pointer-events:none;transition:opacity .2s}
+.ob-submit.ready{opacity:1;pointer-events:auto}
+.ob-submit.ready:hover{background:#B5D4F4}
+</style>
+<div class="ob-wrap">
+  <div class="ob-card">
+    <div class="ob-header">
+      <div class="ob-header-top">
+        <div class="ob-icon"><i class="ti ti-brain" style="font-size:16px" aria-hidden="true"></i></div>
+        <span class="ob-title">Analytical Reasoning Foundations</span>
+      </div>
+      <div class="ob-sub">Two quick questions to set up your training path. This is the stepping stone into PO training.</div>
+    </div>
+    <div class="ob-body">
+      <div class="ob-q">
+        <div class="ob-q-label">How comfortable are you with structured / analytical thinking today?</div>
+        <div class="ob-pills" id="q1">
+          <button class="ob-pill" data-q="1" data-v="New to it">New to it</button>
+          <button class="ob-pill" data-q="1" data-v="Some practice">Some practice</button>
+          <button class="ob-pill" data-q="1" data-v="Fairly confident">Fairly confident</button>
+        </div>
+      </div>
+      <div class="ob-q">
+        <div class="ob-q-label">How many modules would you like to take on?</div>
+        <div class="ob-pills" id="q2">
+          <button class="ob-pill" data-q="2" data-v="Just 1 (try it out)">Just 1 — try it out</button>
+          <button class="ob-pill" data-q="2" data-v="4 modules (half)">4 modules — half</button>
+          <button class="ob-pill" data-q="2" data-v="All 8 (full foundation)">All 8 — full foundation</button>
+        </div>
+      </div>
+    </div>
+    <div class="ob-footer">
+      <button class="ob-submit" id="submitBtn">Start training ↗</button>
+    </div>
+  </div>
+</div>
+<script>
+const ans = {};
+document.querySelector('.ob-card').addEventListener('click', function(e) {
+  const btn = e.target.closest('.ob-pill');
+  if (btn) {
+    const q = btn.dataset.q;
+    document.querySelectorAll('.ob-pill[data-q="'+q+'"]').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    ans[q] = btn.dataset.v;
+    if (ans[1] && ans[2]) document.getElementById('submitBtn').classList.add('ready');
+    return;
+  }
+  if (e.target.closest('#submitBtn')) {
+    if (!ans[1] || !ans[2]) return;
+    sendPrompt('Training setup — Experience: ' + ans[1] + ' · Modules: ' + ans[2]);
+  }
+});
+</script>
